@@ -1,4 +1,6 @@
-User Story Title: Priority: Level of Effort (LOE) Estimate:
+User Story Title: 
+Priority: 
+Level of Effort (LOE) Estimate:
 
 As a {user type}, I want to {perform some task/action}, So that I {can achieve some goal}.
 
