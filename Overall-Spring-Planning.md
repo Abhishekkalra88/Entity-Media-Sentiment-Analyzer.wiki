@@ -1,8 +1,6 @@
-This course has 12 sessions. First session and last session are not sprint-based.
-
-Therefore, we will have 10 sprints within which to work.
+This project will be completed in 10 sprints.
 
 ***
-Sprint 1 Planning
+[Sprint 1 Planning](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/Sprint-1-Planning)
 
 
