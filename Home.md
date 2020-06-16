@@ -4,4 +4,6 @@ Welcome to the Entity-Media-Analyzer wiki!
 
 The project aims to address the same and automate the process by building a web based application which allows for a customizable search and returns standardized sentiment scores. Further, the results would also provide information such as keywords frequently associated with the entity will help to generate the case narrative. The application will be hosted on a cloud server to allow for greater accessibility and scalability. 
 
+[User Story Template](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/User-Story-Template)
+
 [Set of User Stories](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/Set-of-User-Stories)
