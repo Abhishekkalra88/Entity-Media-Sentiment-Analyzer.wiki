@@ -105,7 +105,7 @@ Sentiment determined key words / phrases
 Money Laundering/ Terrorist financing / Anti bribery corruption key words
 
 **************************************************************************************************************************
-User Story Title: Results WebPage Template
+User Story Title: Application Results User Interface (Web based)
 
 Priority: Medium
 
