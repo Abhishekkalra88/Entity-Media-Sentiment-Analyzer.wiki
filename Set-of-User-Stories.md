@@ -1,4 +1,4 @@
-User Story Title: Search Query Input User Interface (Web based)
+User Story Title: Application User Input Interface (Web based)
 
 Priority: [High]
 
