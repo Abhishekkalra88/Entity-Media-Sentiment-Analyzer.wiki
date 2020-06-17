@@ -168,4 +168,4 @@ Consolidate all above three bullet point and create the case narrative.
 Output:
 
 Attached the template
-Case Narrative Template.docx
+[Case Narrative Template](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Case%20Narrative%20Template.docx)
