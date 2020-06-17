@@ -1,0 +1,1 @@
+[[EMSA-050]Application Integration with a database ](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/issues/7)
