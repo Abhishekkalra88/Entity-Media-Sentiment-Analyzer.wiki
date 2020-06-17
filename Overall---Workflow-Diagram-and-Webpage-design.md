@@ -1,1 +1,1 @@
-[Workflow Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Entity%20Analyser%20workflow%20Diagram.pdf "ALT TEXT")
+[Workflow Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/EA-workflow%20diagram%20and%20Webpage%20design.pdf"ALT TEXT")
