@@ -1,3 +1,7 @@
+Overall workflow diagram and webpage template
+
+[Workflow Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Entity%20Analyser%20workflow%20Diagram.pdf)
+
 User Story Title: Application User Input Interface (Web based)
 
 Priority: [High]
