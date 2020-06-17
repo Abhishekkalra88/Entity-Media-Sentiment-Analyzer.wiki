@@ -1,0 +1,1 @@
+[[EMSA-070]Case Narrative Generation](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/issues/8)
