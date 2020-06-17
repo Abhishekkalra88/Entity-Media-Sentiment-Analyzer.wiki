@@ -1,1 +1,1 @@
-[link text](//Users/arumugamagastheswaran/Desktop/My_Python_code/Entity%20Analyser%20workflow%20Diagram.pdf "ALT TEXT")
+[Workflow Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Entity%20Analyser%20workflow%20Diagram.pdf "ALT TEXT")
