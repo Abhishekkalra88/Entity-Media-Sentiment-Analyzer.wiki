@@ -1,0 +1,1 @@
+[Case Narrative Template](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Case%20Narrative%20Template.docx "ALT TEXT")
