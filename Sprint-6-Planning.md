@@ -1,0 +1,1 @@
+[[EMSA-060]Application Results User Interface (Web based)](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/issues/5)
