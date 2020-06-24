@@ -1,1 +1,1 @@
-[[EMSA-060]Application Results User Interface (Web based)](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/issues/5)
+[[EMSA 040] Sentiment Classifier Benchmarking](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/%5BEMSA-040%5D-Sentiment-Classifier-Benchmarking)
