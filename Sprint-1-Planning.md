@@ -1,1 +1,1 @@
-[[EMSA-010] Application User Input Interface (Web based)](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/issues/4)
+[[EMSA 000]Project Ideation](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/%5BEMSA-000%5DProject-Ideation)
