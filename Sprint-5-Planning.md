@@ -1,1 +1,1 @@
-[[EMSA-050]Application Integration with a database ](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/issues/7)
+[[EMSA 030] Hosting the Entity Media Analyzer on Cloud Server](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/%5BEMSA-030%5D-Hosting-the-Entity-Media-Analyzer-on-Cloud-Server)
