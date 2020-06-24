@@ -1,1 +1,1 @@
-[[EMSA-030]Hosting the Entity Media Analyzer on Cloud Server](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/issues/6)
+[[EMSA 010] [Web App] Entity Sentiment Analyser Application user interface](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/%5BEMSA-010%5D-%5BWeb-App%5D-Entity-Sentiment-Analyser-Application-user-interface)
