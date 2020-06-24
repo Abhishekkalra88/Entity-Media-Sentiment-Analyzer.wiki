@@ -8,8 +8,8 @@ so that: users(Compliance investigator) have the ability to view and download th
 AC:
 A react based web page displaying information required by a compliance investigator to make a decision about the entity.
 Results displayed can have the following attributes:
-a. Actual sentiment (Positive / Negative)
-b. Sentiment Score
-c. Sentiment determination key words / phrases
-d. Money laundering / Terrorist Financing / Anti-Bribery and Corruption key words.
-e. Ability for Case Narrative Generation
+> a. Actual sentiment (Positive / Negative)
+> b. Sentiment Score
+> c. Sentiment determination key words / phrases
+> d. Money laundering / Terrorist Financing / Anti-Bribery and Corruption key words.
+> e. Ability for Case Narrative Generation
