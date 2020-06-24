@@ -1,1 +1,1 @@
-[[EMSA-070]Case Narrative Generation](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/issues/8)
+[[EMSA 050] Application Integration with a database](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/%5BEMSA---050%5D-Application-Integration-with-a-database)
