@@ -6,6 +6,9 @@ The project aims to address the same and automate the process by building a web 
 
 AWS Cloud URL : http://entity-media-sentiment-analyzer-dev.us-west-2.elasticbeanstalk.com/?
 
+[MVP User Stories](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/MVP:-User-Stories)
+
 [User Story Template](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/User-Story-Template)
 
 [Set of User Stories](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/Set-of-User-Stories)
+
