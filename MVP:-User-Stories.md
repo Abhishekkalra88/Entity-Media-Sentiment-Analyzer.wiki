@@ -1,8 +1,8 @@
-# Entity Media Sentiment Analyzer MVP - Architecture Diagram
+## # Entity Media Sentiment Analyzer MVP - Architecture Diagram
 
 ![EMSA MVP Architecture Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Architecture-Diagram.PNG)
 
-# Issue: [EMSA-010] Application User Input Interface (Web based) 
+# [EMSA-010] Application User Input Interface (Web based) 
 
 Script:
 
@@ -11,7 +11,7 @@ Script:
 Output:
 ![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Landing_Page.PNG)
 
-# Issue: [EMSA-020]Input Information Ingestor, Webpage Extractor and Sentiment Generator
+# [EMSA-020]Input Information Ingestor, Webpage Extractor and Sentiment Generator
 
 Script:
 
