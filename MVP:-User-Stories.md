@@ -366,7 +366,7 @@ print(classification_report(df['label'],df['score']))
 
 
 Script:
-
+```python
 class database_operations():
     
     
@@ -388,12 +388,12 @@ class database_operations():
         mycursor.execute(sql, val)
         conn.commit()
         #mycursor.execute("INSERT INTO EMSAdatabase.EMSA_SEARCH_HISTORY VALUES (?, ?, ?,?,?,?,?,?)", (entity_name,page,url,final_score,common_keyword,ML_list,ABC_list,TF_list))
-
+```
 
 # Issue: [EMSA-070]Case Narrative Generation 
 
-Script:
-
+### Script:
+```python
         pdf = FPDF(orientation = 'P', unit = 'mm', format='Letter')
         pdf.add_page()
         pdf.set_font("Arial", 'B',size = 18) 
@@ -457,65 +457,8 @@ Script:
         for i in  out_1:
             pdf.multi_cell(0,10, (i))         
         pdf.output("case_summary"+ entity_name +".pdf",'F') 
-
+```
 Output: [Case Narrative sample template](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/case_summary_michael%20jackson.pdf)
 
 ![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/case_summary_michael%20jackson.pdf)
-
-
-import flask
-application = flask.Flask(__name__)
-@application.route('/', methods=['POST', 'GET']) #entity_search
-def ask_entity():
-    return flask.render_template('Landing_Template_fl.html')
-@application.route('/details', methods=['POST', 'GET'])
-def entity_analysis():
-    entity_name = flask.request.form.get('ent')
-    page = int(flask.request.form.get('page'))
-    worddoc = flask.request.form.get('narrative')
-    no_id = flask.request.form.get('no_id')  # from a GET (URL)
-    media_analyzer(entity_name,page)
-
-#[EMSA-060]Application Results User Interface (Web based)    
-
-    if entity_name:
-        page = page
-        inst = media_analyzer(entity_name,page)
-        out_1 = inst.link_extractor()
-        out_2 = inst.text_extractor(out_1)
-        out_3 = []
-        for i in out_2:
-            score = media_analyzer.polarity_calculator(i)
-            out_3.append(score)
-        final_score = int(media_analyzer.entity_score(out_3))
-        
-        #print(gk)
-        #print(ow_t)
-        
-        if final_score > 0:
-            sentiment = "Postitve"
-        elif final_score < 0:
-            sentiment = "Negative"
-        
-        elif final_score == 0:
-            sentiment = "Neutral"
-
-        keyword_list = (media_analyzer.text_summary(out_2)[:5])
-        ABC_keywords,TF_keywords,ML_keywords = media_analyzer.TF_ML_ABC_Keywords()
-        ABC_list = (media_analyzer.text_summary_keywords(out_2,ABC_keywords)[:5])
-        TF_list = (media_analyzer.text_summary_keywords(out_2,TF_keywords)[:5])
-        ML_list = (media_analyzer.text_summary_keywords(out_2,ML_keywords)[:5])
-
-        
-        if worddoc == 'Yes':
-            #inst1 = case_narrative(entity_name,final_score,out_1,keyword_list,page,TF_list,ML_list,ABC_list)
-            pass
-        
-        
-        msg = flask.render_template('Result_Template.html', obj = inst, score = final_score, word_s = keyword_list, final_sentiment = sentiment,word_TF = TF_list,word_ML= ML_list, word_ABC = ABC_list)
-        
-
-Ouput:
-
-![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Result_template_pic.png)
 
