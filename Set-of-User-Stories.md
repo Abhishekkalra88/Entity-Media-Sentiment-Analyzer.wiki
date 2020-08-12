@@ -7,13 +7,12 @@ Script:
 Output:
 ![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Landing_Template_Pic.png)
 
-#Issue: [EMSA-020]Input Information Ingestor and Webpage Extractor
+# Issue: [EMSA-020]Input Information Ingestor and Webpage Extractor
 
-Script:
 Script:
 
 import flask
-application = flask.Flask(__name__)           # a Flask object
+application = flask.Flask(__name__)           
 
 @application.route('/', methods=['POST', 'GET']) #entity_search
 def ask_entity():
@@ -159,9 +158,8 @@ class media_analyzer():
 
 Script:
 
-pdf = FPDF(orientation = 'P', unit = 'mm', format='Letter')
+        pdf = FPDF(orientation = 'P', unit = 'mm', format='Letter')
         pdf.add_page()
-        
         pdf.set_font("Arial", 'B',size = 18) 
         pdf.set_text_color(50, 143, 220)
         pdf.cell(200, 10, txt = "Case Narrative Template",ln = 1, align = 'C') 
@@ -191,14 +189,14 @@ pdf = FPDF(orientation = 'P', unit = 'mm', format='Letter')
         pdf.set_text_color(50, 143, 220)
         pdf.cell(200, 10, txt = "Top 5 Money Laundering Key words in the webpage", ln = 28)
         pdf.set_text_color(10, 10, 10)
-   # TOP 5 KEY WORD LIST FROM MEDIA ANALYSER CLASS    
+   #TOP 5 KEY WORD LIST FROM MEDIA ANALYSER CLASS    
         for i in ML_list:
             pdf.multi_cell(0,10, (str(i)))   
 
         pdf.set_text_color(50, 143, 220)
         pdf.cell(200, 10, txt = "Top 5 Terrorist Financing Key words in the webpage", ln = 34 )
         pdf.set_text_color(10, 10, 10)
-   # TOP 5 KEY WORD LIST FROM MEDIA ANALYSER CLASS    
+   #TOP 5 KEY WORD LIST FROM MEDIA ANALYSER CLASS    
         for i in TF_list:
             pdf.multi_cell(0,10, (str(i)))            
   
@@ -206,7 +204,7 @@ pdf = FPDF(orientation = 'P', unit = 'mm', format='Letter')
         pdf.cell(200, 10, txt = "Top 5 Bribery & Corruption Key words in the webpage", ln = 46)
         pdf.set_text_color(10, 10, 10)
   
-   # TOP 5 KEY WORD LIST FROM MEDIA ANALYSER CLASS    
+   #TOP 5 KEY WORD LIST FROM MEDIA ANALYSER CLASS    
         for i in ABC_list:
             pdf.multi_cell(0,10, (str(i)))
 
@@ -294,15 +292,12 @@ AWS Cloud URL : http://entity-media-sentiment-analyzer-dev.us-west-2.elasticbean
 Script:
 
 import flask
-application = flask.Flask(__name__)           # a Flask object
-
+application = flask.Flask(__name__)
 @application.route('/', methods=['POST', 'GET']) #entity_search
 def ask_entity():
     return flask.render_template('Landing_Template_fl.html')
-
 @application.route('/details', methods=['POST', 'GET'])
 def entity_analysis():
-
     entity_name = flask.request.form.get('ent')
     page = int(flask.request.form.get('page'))
     worddoc = flask.request.form.get('narrative')
