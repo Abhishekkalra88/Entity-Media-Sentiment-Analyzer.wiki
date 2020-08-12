@@ -1,1 +1,1 @@
-![Architecture Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/EMSA_Architecture_Diagram.png)
+![Architecture Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Architecture-Diagram.PNG)
