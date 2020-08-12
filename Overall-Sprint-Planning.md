@@ -22,10 +22,10 @@ This project will be completed in 10 sprints.
 [Sprint 7 - Week of 7/22/20](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/Sprint-7-Planning)
 
 ***
-[Sprint 8 - Week of 7/29/20]
+[Sprint 8 - Week of 7/29/20](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/Sprint-8-Planning)
 
 ***
-[Sprint 9 - Week of 8/05/20]
+[Sprint 9 - Week of 8/05/20](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/Sprint-9-Planning)
 
 ***
 [Sprint 10 - Week of 8/12/20]
