@@ -7,30 +7,9 @@ Script:
 Output:
 ![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Landing_Template_Pic.png)
 
-# Issue: [EMSA-020]Input Information Ingestor and Webpage Extractor
+# Issue: [EMSA-020]Input Information Ingestor, Webpage Extractor and Sentiment Generator
 
 Script:
-
-import flask
-application = flask.Flask(__name__)           
-
-@application.route('/', methods=['POST', 'GET']) #entity_search
-def ask_entity():
-    return flask.render_template('Landing_Template_fl.html')
-
-@application.route('/details', methods=['POST', 'GET'])
-def entity_analysis():
-
-    entity_name = flask.request.form.get('ent')
-    page = int(flask.request.form.get('page'))
-    worddoc = flask.request.form.get('narrative')
-    no_id = flask.request.form.get('no_id')  # from a GET (URL)
-    media_analyzer(entity_name,page)
-
-# Issue: [EMSA-040] Sentiment Classifier Benchmarking 
-
-Script:
-
 class media_analyzer():
     
 
@@ -152,7 +131,155 @@ class media_analyzer():
         else:
            score = 0
         #entity = media_analyzer(self.query,self.number_results,self.entity_score)
-        return score #,ow_o,ow_t
+        return score 
+
+# Issue: [EMSA-030]Hosting the Entity Media Analyzer on Cloud Server
+
+<Insert the AWS screenshot>
+
+Output:
+
+AWS Cloud URL : http://entity-media-sentiment-analyzer-dev.us-west-2.elasticbeanstalk.com/?
+
+
+# Issue: [EMSA-040] Sentiment Classifier Bench-marking 
+
+Script:
+documents = [(list(movie_reviews.words(fileid)), category)
+              for category in movie_reviews.categories()
+              for fileid in movie_reviews.fileids(category)]
+
+random.shuffle(documents)
+
+
+
+# cleaning up the word features
+def cleaner(review): # takes in string
+    stop_words = set(stopwords.words('english'))
+    table = str.maketrans('', '', string.punctuation)
+    stripped = review.translate(table)
+    text = ""
+    if not stripped in stop_words:
+        text = stripped 
+    return text  # retunrs string
+
+
+
+all_words_1 = []
+
+for w in movie_reviews.words():
+    if cleaner(w.lower()):
+        all_words_1.append(w.lower())
+
+# Define the feature extractor
+        
+all_words = nltk.FreqDist(w.lower() for w in all_words_1)
+word_features = list(all_words)[:2000] # selecting the top 2000 word features
+
+
+
+def document_features(document):
+    document_words = set(document)
+    features = {}
+    for word in word_features:
+        features['contains({})'.format(word)] = (word in document_words)
+    return features
+
+# Train Naive Bayes classifier
+featuresets = [(document_features(d), c) for (d,c) in documents]
+train_set, test_set = featuresets[100:], featuresets[:100]
+
+#classifier = nltk.NaiveBayesClassifier.train(train_set)
+
+# Evaluating the classifier accuracy
+#print(nltk.classify.accuracy(classifier, test_set))
+
+trainer = NaiveBayesClassifier.train
+classifier = sentim_analyzer.train(trainer, train_set)
+#Training classifier
+for key,value in sorted(sentim_analyzer.evaluate(test_set).items()):
+    print('{0}: {1}'.format(key, value))
+"""
+Evaluating NaiveBayesClassifier results...
+Accuracy: 0.8
+F-measure [neg]: 0.8113207547169812
+F-measure [pos]: 0.7872340425531915
+Precision [neg]: 0.7818181818181819
+Precision [pos]: 0.8222222222222222
+Recall [neg]: 0.8431372549019608
+Recall [pos]: 0.7551020408163265
+"""
+#Vader Classifier
+#http://akashsenta.com/blog/sentiment-analysis-with-vader-with-python/
+
+
+    
+def cleaner_sentence(review): # takes in string
+    stop_words = set(stopwords.words('english'))
+    word_list = word_tokenize(review)
+    table = str.maketrans('', '', string.punctuation)
+    stripped = [w.translate(table) for w in word_list]
+    text = ""
+    for word in stripped:
+        if not word in stop_words:
+            text += word
+            text += " "
+    return text  # retunrs string
+
+# function for sentiment analysis using NLTK's inbult sentiment analyzer
+
+def polarity_calculator(string_data): # takes in string
+    sia = SIA()
+    strng = cleaner_sentence(string_data)
+    pol_score = sia.polarity_scores((strng))
+    pol_score['article'] = string_data
+    return pol_score  #returns dict
+    
+# function to generate the new score i.e good media or negative media coverage on the bases of search history
+#Scoring Methodology https://github.com/cjhutto/vaderSentiment#about-the-scoring
+    
+data_corpora = [[movie_reviews.raw(fileid),fileid[:3]] for fileid in movie_reviews.fileids()]
+
+score_list = []
+label =[]
+for i in data_corpora:
+    score_list.append(polarity_calculator(i[0]))
+    label.append(i[1])
+
+df = pd.DataFrame(score_list)
+df['label'] = label
+
+df['score'] = df['compound'].apply(lambda score: 'pos' if score > 0.05 else ('neg' if score < 0.05 else score ))
+from sklearn.metrics import accuracy_score,classification_report,confusion_matrix
+accuracy_score(df['label'],df['score']) #0.61
+print(classification_report(df['label'],df['score']))
+
+# Issue: [EMSA-050]Application Integration with a database
+
+Script:
+
+class database_operations():
+    
+    
+    @classmethod
+    def database_write(cls,entity_name,page,url,final_score,common_keyword,ML_list,ABC_list,TF_list):
+        #db_details
+        host="database-a.cx7qexz64alu.us-west-2.rds.amazonaws.com"
+        port=3306
+        dbname="EMSAdatabase"
+        user="XXXXXXXXXXX"
+        password="XXXXXXXXXXX"
+        
+        conn = pymysql.connect(host, user=user,port=port,
+                           passwd=password, db=dbname )
+        mycursor = conn.cursor()
+        mycursor.execute ("CREATE TABLE IF NOT EXISTS EMSAdatabase.EMSA_SEARCH_HISTORY (rowid int AUTO_INCREMENT PRIMARY KEY, Entity_Name varchar(255),page int, url varchar(255),Score int,  common_keywords varchar(255),ML_keywords varchar(255),ABC_keywords varchar(255),TF_keywords varchar(255));")
+        sql = "INSERT INTO EMSAdatabase.EMSA_SEARCH_HISTORY ( entity_name,page,url,score,common_keywords,ML_keywords,ABC_keywords,TF_keywords) VALUES (%s, %s,%s,%s,%s,%s,%s,%s)"
+        val = (entity_name,page,url,final_score,common_keyword,ML_list,ABC_list,TF_list)
+        mycursor.execute(sql, val)
+        conn.commit()
+        #mycursor.execute("INSERT INTO EMSAdatabase.EMSA_SEARCH_HISTORY VALUES (?, ?, ?,?,?,?,?,?)", (entity_name,page,url,final_score,common_keyword,ML_list,ABC_list,TF_list))
+
 
 # Issue: [EMSA-070]Case Narrative Generation 
 
@@ -226,70 +353,6 @@ Output: [Case Narrative sample template](https://github.com/Abhishekkalra88/Enti
 
 ![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/case_summary_michael%20jackson.pdf)
 
-# Issue: [EMSA-050]Application Integration with a database
-
-Script:
-
-class database_operations():
-    
-    def database_read(self,entity_name,page):
-        #db_details
-        host="database-a.cx7qexz64alu.us-west-2.rds.amazonaws.com"
-        port=3306
-        dbname="EMSAdatabase"
-        user="AbhishekKalra"
-        password="Abhishek_88"
-        
-        conn = pymysql.connect(host, user=user,port=port,
-                           passwd=password, db=dbname )
-        
-        #mycursor = conn.cursor()
-        read_query = pd.read_sql(("Select entity_name,sentiment,common_keyword,ML_keywords,ABC_Keywords,TF_keywords,max(score) final_ccore from EMSAdatabase.EMSA_SEARCH_HISTORY where entity_name = ? and number_of_pages = ? group by entity_name,common_keyword,ML_keywords,ABC_Keywords,TF_keywords; ",(entity_name,page)), con=conn)
-        
-        if read_query:
-            ABC_list = read_query[4]
-            ML_list = read_query[4]
-            TF_list = read_query[4]
-            common_keyword = read_query[4]
-            #final_sentiment = read_query[4]
-            final_score = read_query[4]
-        else:
-            pass
-        
-        return ABC_list, ML_list, TF_list, common_keyword, final_score
-    
-    @classmethod
-    def database_write(cls,entity_name,page,url,final_score,common_keyword,ML_list,ABC_list,TF_list):
-        #db_details
-        host="database-a.cx7qexz64alu.us-west-2.rds.amazonaws.com"
-        port=3306
-        dbname="EMSAdatabase"
-        user="AbhishekKalra"
-        password="Abhishek_88"
-        
-        conn = pymysql.connect(host, user=user,port=port,
-                           passwd=password, db=dbname )
-        mycursor = conn.cursor()
-        mycursor.execute ("CREATE TABLE IF NOT EXISTS EMSAdatabase.EMSA_SEARCH_HISTORY (rowid int AUTO_INCREMENT PRIMARY KEY, Entity_Name varchar(255),page int, url varchar(255),Score int,  common_keywords varchar(255),ML_keywords varchar(255),ABC_keywords varchar(255),TF_keywords varchar(255));")
-        sql = "INSERT INTO EMSAdatabase.EMSA_SEARCH_HISTORY ( entity_name,page,url,score,common_keywords,ML_keywords,ABC_keywords,TF_keywords) VALUES (%s, %s,%s,%s,%s,%s,%s,%s)"
-        val = (entity_name,page,url,final_score,common_keyword,ML_list,ABC_list,TF_list)
-        mycursor.execute(sql, val)
-        conn.commit()
-        #mycursor.execute("INSERT INTO EMSAdatabase.EMSA_SEARCH_HISTORY VALUES (?, ?, ?,?,?,?,?,?)", (entity_name,page,url,final_score,common_keyword,ML_list,ABC_list,TF_list))
-
-Output:
-
-# Issue: [EMSA-030]Hosting the Entity Media Analyzer on Cloud Server
-
-<Insert the AWS screenshot>
-
-Output:
-
-AWS Cloud URL : http://entity-media-sentiment-analyzer-dev.us-west-2.elasticbeanstalk.com/?
-
-# Issue: [EMSA-060]Application Results User Interface (Web based) 
-
-Script:
 
 import flask
 application = flask.Flask(__name__)
