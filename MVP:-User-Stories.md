@@ -14,9 +14,9 @@ Output:
 # Issue: [EMSA-020]Input Information Ingestor, Webpage Extractor and Sentiment Generator
 
 Script:
-class media_analyzer():
-    
 
+    
+class media_analyzer():
     def __init__(self,query,number_results):
         self.query = query
         self.number_of_results = number_results
@@ -155,7 +155,7 @@ documents = [(list(movie_reviews.words(fileid)), category)
 
 random.shuffle(documents)
 
-# cleaning up the word features
+cleaning up the word features
 def cleaner(review): # takes in string
     stop_words = set(stopwords.words('english'))
     table = str.maketrans('', '', string.punctuation)
@@ -171,7 +171,7 @@ for w in movie_reviews.words():
     if cleaner(w.lower()):
         all_words_1.append(w.lower())
 
-# Define the feature extractor
+Define the feature extractor
         
 all_words = nltk.FreqDist(w.lower() for w in all_words_1)
 word_features = list(all_words)[:2000] # selecting the top 2000 word features
@@ -185,13 +185,13 @@ def document_features(document):
         features['contains({})'.format(word)] = (word in document_words)
     return features
 
-# Train Naive Bayes classifier
+#Train Naive Bayes classifier
 featuresets = [(document_features(d), c) for (d,c) in documents]
 train_set, test_set = featuresets[100:], featuresets[:100]
 
-#classifier = nltk.NaiveBayesClassifier.train(train_set)
+classifier = nltk.NaiveBayesClassifier.train(train_set)
 
-# Evaluating the classifier accuracy
+#Evaluating the classifier accuracy
 #print(nltk.classify.accuracy(classifier, test_set))
 
 trainer = NaiveBayesClassifier.train
@@ -226,7 +226,7 @@ def cleaner_sentence(review): # takes in string
             text += " "
     return text  # retunrs string
 
-# function for sentiment analysis using NLTK's inbult sentiment analyzer
+#function for sentiment analysis using NLTK's inbult sentiment analyzer
 
 def polarity_calculator(string_data): # takes in string
     sia = SIA()
@@ -235,7 +235,7 @@ def polarity_calculator(string_data): # takes in string
     pol_score['article'] = string_data
     return pol_score  #returns dict
     
-# function to generate the new score i.e good media or negative media coverage on the bases of search history
+#function to generate the new score i.e good media or negative media coverage on the bases of search history
 #Scoring Methodology https://github.com/cjhutto/vaderSentiment#about-the-scoring
     
 data_corpora = [[movie_reviews.raw(fileid),fileid[:3]] for fileid in movie_reviews.fileids()]
