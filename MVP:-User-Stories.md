@@ -2,21 +2,22 @@
 
 ![EMSA MVP Architecture Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Architecture-Diagram.PNG)
 
-# [EMSA-010] Application User Input Interface (Web based) 
+## [EMSA-010] Application User Input Interface (Web based) 
 
-Script:
+### Script:
 
 [Landing_Template_Fl.html](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/templates/Landing_Template_fl.html)
 
-Output:
+### Output:
 ![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Landing_Page.PNG)
 
-# [EMSA-020]Input Information Ingestor, Webpage Extractor and Sentiment Generator
+## [EMSA-020]Input Information Ingestor, Webpage Extractor and Sentiment Generator
 
-Script:
+### Script:
 
-    
-class media_analyzer():
+    # class media analyzer for information ingestion, Webpage Extraction and Sentiment Generation
+
+    class media_analyzer():
     def __init__(self,query,number_results):
         self.query = query
         self.number_of_results = number_results
