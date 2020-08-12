@@ -389,6 +389,16 @@ class database_operations():
 ```
 ### Output
 ![AWS RDS - MYSQL Database](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/MySQL_Database_View.PNG)
+
+## [EMSA-060] Application Results User Interface (Web based) 
+
+### Script:
+
+[Results_Template.html](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/templates/Result_Template.html)
+
+### Output:
+![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Result_template_pic.png)
+
 # Issue: [EMSA-070]Case Narrative Generation 
 
 ### Script:
