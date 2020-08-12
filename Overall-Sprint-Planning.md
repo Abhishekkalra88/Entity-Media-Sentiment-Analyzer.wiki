@@ -28,6 +28,6 @@ This project will be completed in 10 sprints.
 [Sprint 9 - Week of 8/05/20](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/Sprint-9-Planning)
 
 ***
-[Sprint 10 - Week of 8/12/20]
+[Sprint 10 - Week of 8/12/20](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/%5BEMSA-080%5D-Project-Documentation)
 
 
