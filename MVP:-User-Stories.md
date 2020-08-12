@@ -240,7 +240,7 @@ def entity_analysis():
 
 if __name__ == '__main__':
     application.run(debug=True, port=5000)    # app starts serving in debug mode on port 5000        
-```python        
+```        
 
 # Issue: [EMSA-030]Hosting the Entity Media Analyzer on Cloud Server
 
