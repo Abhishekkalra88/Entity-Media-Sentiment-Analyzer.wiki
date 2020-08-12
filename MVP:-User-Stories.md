@@ -1,5 +1,6 @@
 Entity Media Sentiment Analyzer MVP - Architecture Diagram
-[EMSA MVP Architecture Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Architecture-Diagram.PNG)
+
+![EMSA MVP Architecture Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Architecture-Diagram.PNG)
 
 # Issue: [EMSA-010] Application User Input Interface (Web based) 
 
