@@ -242,7 +242,7 @@ if __name__ == '__main__':
     application.run(debug=True, port=5000)    # app starts serving in debug mode on port 5000        
 ```        
 
-# Issue: [EMSA-030]Hosting the Entity Media Analyzer on Cloud Server
+# [EMSA-030]Hosting the Entity Media Analyzer on Cloud Server
 
 ![AWSEB - Entity Media Sentiment Analyzer Application](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/AWS_EMSA_App.PNG)
 
@@ -360,9 +360,7 @@ from sklearn.metrics import accuracy_score,classification_report,confusion_matri
 accuracy_score(df['label'],df['score']) #0.61
 print(classification_report(df['label'],df['score']))
 ```
-# Issue: [EMSA-050]Application Integration with a database
-
-![AWS RDS - MYSQL Database](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/MySQL_Database_View.PNG)
+# [EMSA-050]Application Integration with a database
 
 
 Script:
@@ -389,7 +387,8 @@ class database_operations():
         conn.commit()
         #mycursor.execute("INSERT INTO EMSAdatabase.EMSA_SEARCH_HISTORY VALUES (?, ?, ?,?,?,?,?,?)", (entity_name,page,url,final_score,common_keyword,ML_list,ABC_list,TF_list))
 ```
-
+### Output
+![AWS RDS - MYSQL Database](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/MySQL_Database_View.PNG)
 # Issue: [EMSA-070]Case Narrative Generation 
 
 ### Script:
@@ -458,6 +457,7 @@ class database_operations():
             pdf.multi_cell(0,10, (i))         
         pdf.output("case_summary"+ entity_name +".pdf",'F') 
 ```
+
 Output: [Case Narrative sample template](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/case_summary_michael%20jackson.pdf)
 
 ![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/case_summary_michael%20jackson.pdf)
