@@ -239,8 +239,8 @@
 
     return '<PRE>{}</PRE>'.format(msg)
 
-if __name__ == '__main__':
-    application.run(debug=True, port=5000)    # app starts serving in debug mode on port 5000
+    if __name__ == '__main__':
+       application.run(debug=True, port=5000)    # app starts serving in debug mode on port 5000
 
 # Issue: [EMSA-030]Hosting the Entity Media Analyzer on Cloud Server
 
