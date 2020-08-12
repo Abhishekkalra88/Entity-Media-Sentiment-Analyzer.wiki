@@ -8,11 +8,11 @@ AWS Cloud URL : http://entity-media-sentiment-analyzer-dev.us-west-2.elasticbean
 
 [MVP User Stories](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/MVP:-User-Stories)
 
-[User Story Template](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/User-Story-Template)
-
 [Architecture Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/EMSA-System-Architecture-Diagram)
 
 [Overall Sprint Planning](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/Overall-Sprint-Planning)
 
 [Set of User Stories](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/Set-of-User-Stories-to-Achieve-MVP)
+
+[User Story Template](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/wiki/User-Story-Template)
 
