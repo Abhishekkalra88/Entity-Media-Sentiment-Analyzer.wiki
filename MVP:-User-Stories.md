@@ -251,9 +251,10 @@ Output:
 AWS Cloud URL : http://entity-media-sentiment-analyzer-dev.us-west-2.elasticbeanstalk.com/?
 
 
-# Issue: [EMSA-040] Sentiment Classifier Bench-marking 
+# [EMSA-040] Sentiment Classifier Bench-marking 
 
-Script:
+### Script:
+```python
 documents = [(list(movie_reviews.words(fileid)), category)
               for category in movie_reviews.categories()
               for fileid in movie_reviews.fileids(category)]
@@ -358,7 +359,7 @@ df['score'] = df['compound'].apply(lambda score: 'pos' if score > 0.05 else ('ne
 from sklearn.metrics import accuracy_score,classification_report,confusion_matrix
 accuracy_score(df['label'],df['score']) #0.61
 print(classification_report(df['label'],df['score']))
-
+```
 # Issue: [EMSA-050]Application Integration with a database
 
 ![AWS RDS - MYSQL Database](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/MySQL_Database_View.PNG)
