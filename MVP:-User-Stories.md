@@ -14,10 +14,10 @@
 ## [EMSA-020]Input Information Ingestor, Webpage Extractor and Sentiment Generator
 
 ### Script:
-
-    # class media analyzer for information ingestion, Webpage Extraction and Sentiment Generation
-
+```python
     class media_analyzer():
+    
+
     def __init__(self,query,number_results):
         self.query = query
         self.number_of_results = number_results
@@ -136,33 +136,32 @@
         else:
            score = 0
         #entity = media_analyzer(self.query,self.number_results,self.entity_score)
-        return score 
-        
-        # class media analyzer for information ingestion, Webpage Extraction and Sentiment Generation
-        # FLASK / REACT APP LOADING....
-        import flask
-        application = flask.Flask(__name__)           # a Flask object
+        return score #,ow_o,ow_t
 
-        @application.route('/', methods=['POST', 'GET']) #entity_search
-        def ask_entity():
-            return flask.render_template('Landing_Template_fl.html')
+# FLASK / REACT APP LOADING....
+import flask
+application = flask.Flask(__name__)           # a Flask object
 
-        @application.route('/details', methods=['POST', 'GET'])
-        def entity_analysis():
+@application.route('/', methods=['POST', 'GET']) #entity_search
+def ask_entity():
+    return flask.render_template('Landing_Template_fl.html')
 
-            entity_name = flask.request.form.get('ent')
-            page = int(flask.request.form.get('page'))
-            worddoc = flask.request.form.get('narrative')
-            no_id = flask.request.form.get('no_id')  # from a GET (URL)
-            media_analyzer(entity_name,page)
+@application.route('/details', methods=['POST', 'GET'])
+def entity_analysis():
+
+    entity_name = flask.request.form.get('ent')
+    page = int(flask.request.form.get('page'))
+    worddoc = flask.request.form.get('narrative')
+    no_id = flask.request.form.get('no_id')  # from a GET (URL)
+    media_analyzer(entity_name,page)
     
-            if entity_name:
-                 page = page
-                 inst = media_analyzer(entity_name,page)
-                 out_1 = inst.link_extractor()
-                 out_2 = inst.text_extractor(out_1)
-                 out_3 = []
-           for i in out_2:
+    if entity_name:
+        page = page
+        inst = media_analyzer(entity_name,page)
+        out_1 = inst.link_extractor()
+        out_2 = inst.text_extractor(out_1)
+        out_3 = []
+        for i in out_2:
             score = media_analyzer.polarity_calculator(i)
             out_3.append(score)
         final_score = int(media_analyzer.entity_score(out_3))
@@ -239,8 +238,9 @@
 
     return '<PRE>{}</PRE>'.format(msg)
 
-    if __name__ == '__main__':
-       application.run(debug=True, port=5000)    # app starts serving in debug mode on port 5000
+if __name__ == '__main__':
+    application.run(debug=True, port=5000)    # app starts serving in debug mode on port 5000        
+```python        
 
 # Issue: [EMSA-030]Hosting the Entity Media Analyzer on Cloud Server
 
