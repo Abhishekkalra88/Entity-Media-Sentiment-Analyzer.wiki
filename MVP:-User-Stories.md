@@ -1,3 +1,6 @@
+Entity Media Sentiment Analyzer MVP - Architecture Diagram
+[EMSA MVP Architecture Diagram](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Architecture-Diagram.PNG)
+
 # Issue: [EMSA-010] Application User Input Interface (Web based) 
 
 Script:
@@ -5,7 +8,7 @@ Script:
 [Landing_Template_Fl.html](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/templates/Landing_Template_fl.html)
 
 Output:
-![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Landing_Template_Pic.png)
+![](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/Landing_Page.PNG)
 
 # Issue: [EMSA-020]Input Information Ingestor, Webpage Extractor and Sentiment Generator
 
@@ -135,7 +138,7 @@ class media_analyzer():
 
 # Issue: [EMSA-030]Hosting the Entity Media Analyzer on Cloud Server
 
-<Insert the AWS screenshot>
+![AWSEB - Entity Media Sentiment Analyzer Application](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/AWS_EMSA_App.PNG)
 
 Output:
 
@@ -151,8 +154,6 @@ documents = [(list(movie_reviews.words(fileid)), category)
 
 random.shuffle(documents)
 
-
-
 # cleaning up the word features
 def cleaner(review): # takes in string
     stop_words = set(stopwords.words('english'))
@@ -162,8 +163,6 @@ def cleaner(review): # takes in string
     if not stripped in stop_words:
         text = stripped 
     return text  # retunrs string
-
-
 
 all_words_1 = []
 
@@ -255,6 +254,9 @@ accuracy_score(df['label'],df['score']) #0.61
 print(classification_report(df['label'],df['score']))
 
 # Issue: [EMSA-050]Application Integration with a database
+
+![AWS RDS - MYSQL Database](https://github.com/Abhishekkalra88/Entity-Media-Sentiment-Analyzer/blob/master/Documentation/Presentation%20files/MySQL_Database_View.PNG)
+
 
 Script:
 
